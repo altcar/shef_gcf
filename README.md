@@ -92,6 +92,10 @@ npx wrangler secret put STAFF_CODE       # the volunteer passcode
 npm run deploy                     # astro build && wrangler deploy
 ```
 
+`@astrojs/cloudflare` v15 reads `cloudflare.config.ts` for the Worker name, bindings and variables.
+`wrangler.jsonc` is still used by `wrangler deploy` and the D1 migration scripts; it now points at
+the Worker bundle and assets that `astro build` writes under `.cloudflare/output/v1/workers/default/`.
+
 ### Continuous deployment (Workers Builds)
 
 Pushing to `main` builds and deploys through Cloudflare Workers Builds:
@@ -102,11 +106,11 @@ Pushing to `main` builds and deploys through Cloudflare Workers Builds:
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
-| Build variable | `WRANGLER_VERSION=4.160.0` (pinned) |
-| Node version | from `engines.node` (`>=20`) |
+| Build variable | `WRANGLER_VERSION=4.173.1` |
+| Node version | from `engines.node` (`>=22.23.4`) |
 
-`package.json` pins `wrangler@4.160.0` exactly, so CI deploys with the same Wrangler as local
-development. `.npmrc` allows the `esbuild`/`workerd` install scripts that npm 11 blocks by default.
+`package.json` uses `wrangler@^4.173.1`, so CI deploys with a Wrangler compatible with the local
+development version. `.npmrc` allows the `esbuild`/`workerd` install scripts that npm 11 blocks by default.
 Workers Builds installs dependencies before it runs the build command, so the build command is just
 `npm run build`. Preview builds (non-`main` branches) use
 `npx wrangler versions upload`.

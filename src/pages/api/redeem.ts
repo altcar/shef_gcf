@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { isStaff } from '../../lib/auth';
 import { getDb, progressFor, redeem, takeRateLimit, visitorByToken } from '../../lib/db';
 import { sessionSecret } from '../../lib/env';
@@ -7,10 +8,9 @@ import { passToken } from '../../lib/pass';
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   if (isCrossSite(request)) return apiError('Cross-site request blocked.', 403);
 
-  const env = locals.runtime.env;
   try {
     const db = getDb(env);
     const secret = sessionSecret(env);

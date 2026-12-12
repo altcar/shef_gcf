@@ -1,4 +1,5 @@
 ---
+import { env } from 'cloudflare:workers';
 import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -9,7 +10,7 @@ import { sessionSecret } from '../lib/env';
 import { formatTime } from '../lib/format';
 import { encodePass } from '../lib/pass';
 
-const env = Astro.locals.runtime.env;
+
 const visitorId = await currentVisitorId(Astro.request, sessionSecret(env));
 if (!visitorId) return Astro.redirect('/', 302);
 

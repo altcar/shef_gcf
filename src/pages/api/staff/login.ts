@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { issueStaffCookie, safeEqual } from '../../../lib/auth';
 import { getDb, takeRateLimit } from '../../../lib/db';
 import { sessionSecret, staffCode } from '../../../lib/env';
@@ -12,10 +13,9 @@ function safeNext(value: unknown): string {
   return next;
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   if (isCrossSite(request)) return apiError('Cross-site request blocked.', 403);
 
-  const env = locals.runtime.env;
   try {
     const code = staffCode(env);
     if (!code) {

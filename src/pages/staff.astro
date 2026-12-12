@@ -1,4 +1,5 @@
 ---
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { isStaff } from '../lib/auth';
@@ -7,7 +8,7 @@ import { employers, totalEmployers } from '../lib/employers';
 import { sessionSecret } from '../lib/env';
 import { percentage } from '../lib/format';
 
-const env = Astro.locals.runtime.env;
+
 const secret = sessionSecret(env);
 const staff = await isStaff(Astro.request, secret);
 const next = new URL(Astro.request.url).searchParams.get('next') ?? '/staff';

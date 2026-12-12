@@ -1,4 +1,5 @@
 ---
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Scanner from '../components/Scanner.astro';
@@ -7,7 +8,7 @@ import { getDb } from '../lib/db';
 import { totalEmployers } from '../lib/employers';
 import { sessionSecret } from '../lib/env';
 
-const env = Astro.locals.runtime.env;
+
 const secret = sessionSecret(env);
 if (!(await isStaff(Astro.request, secret))) {
   return Astro.redirect(`/staff?next=${encodeURIComponent('/chocolate')}`, 302);

@@ -1,11 +1,12 @@
 ---
+import { env } from 'cloudflare:workers';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { currentVisitorId } from '../lib/auth';
 import { employers, totalEmployers } from '../lib/employers';
 import { sessionSecret } from '../lib/env';
 
-const env = Astro.locals.runtime.env;
+
 const visitorId = await currentVisitorId(Astro.request, sessionSecret(env));
 if (visitorId) return Astro.redirect('/dashboard', 302);
 

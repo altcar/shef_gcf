@@ -1,4 +1,5 @@
 ﻿import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { isStaff } from '../../lib/auth';
 import { getDb } from '../../lib/db';
 import { sessionSecret } from '../../lib/env';
@@ -14,8 +15,7 @@ function csvCell(value: unknown): string {
 }
 
 /** Staff-only CSV export of every registration and its visit trail. */
-export const GET: APIRoute = async ({ request, locals }) => {
-  const env = locals.runtime.env;
+export const GET: APIRoute = async ({ request }) => {
   try {
     if (!(await isStaff(request, sessionSecret(env)))) {
       return new Response('Staff sign-in required.', { status: 401, headers: { 'Content-Type': 'text/plain' } });

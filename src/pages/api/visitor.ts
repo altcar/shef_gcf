@@ -1,4 +1,5 @@
 ﻿import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { currentVisitorId } from '../../lib/auth';
 import { getDb, progressFor } from '../../lib/db';
 import { sessionSecret } from '../../lib/env';
@@ -7,8 +8,7 @@ import { apiError, json, logError, methodNotAllowed } from '../../lib/http';
 export const prerender = false;
 
 /** Polled by the dashboard so a visitor can watch their stamps appear. */
-export const GET: APIRoute = async ({ request, locals }) => {
-  const env = locals.runtime.env;
+export const GET: APIRoute = async ({ request }) => {
   try {
     const visitorId = await currentVisitorId(request, sessionSecret(env));
     if (!visitorId) return apiError('No visitor session on this device.', 401);

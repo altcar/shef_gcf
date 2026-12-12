@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 import { issueVisitorCookie } from '../../lib/auth';
 import { createVisitor, getDb, takeRateLimit, visitorByEmail } from '../../lib/db';
 import { sessionSecret } from '../../lib/env';
@@ -8,10 +9,9 @@ export const prerender = false;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   if (isCrossSite(request)) return apiError('Cross-site request blocked.', 403);
 
-  const env = locals.runtime.env;
   try {
     const db = getDb(env);
     const secret = sessionSecret(env);

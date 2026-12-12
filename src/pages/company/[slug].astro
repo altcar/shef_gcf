@@ -1,4 +1,5 @@
 ---
+import { env } from 'cloudflare:workers';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Scanner from '../../components/Scanner.astro';
@@ -7,7 +8,7 @@ import { getDb } from '../../lib/db';
 import { getEmployer } from '../../lib/employers';
 import { sessionSecret } from '../../lib/env';
 
-const env = Astro.locals.runtime.env;
+
 const { slug = '' } = Astro.params;
 const employer = getEmployer(slug);
 

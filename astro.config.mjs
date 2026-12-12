@@ -9,6 +9,5 @@ export default defineConfig({
   adapter: cloudflare({
     // Static assets are served straight from the Workers assets binding.
     imageService: 'passthrough',
-    platformProxy: { enabled: true },
   }),
 });
